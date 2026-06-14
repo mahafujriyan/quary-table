@@ -3,9 +3,6 @@ DROP TABLE IF EXISTS Bookings;
 DROP TABLE IF EXISTS Matches;
 DROP TABLE IF EXISTS Users;
 -- Create Users table
--- =========================================================================
--- USERS TABLE
--- =========================================================================
 CREATE TABLE Users (
     user_id INT PRIMARY KEY,
     full_name VARCHAR(100) NOT NULL,
@@ -13,9 +10,7 @@ CREATE TABLE Users (
     role VARCHAR(20) CHECK (role IN ('Football Fan', 'Ticket Manager')),
     phone_number VARCHAR(20)
 );
--- =========================================================================
 -- MATCHES TABLE
--- =========================================================================
 CREATE TABLE Matches (
     match_id INT PRIMARY KEY,
     fixture VARCHAR(100) NOT NULL,
@@ -30,9 +25,7 @@ CREATE TABLE Matches (
         )
     )
 );
--- =========================================================================
 -- BOOKINGS TABLE
--- =========================================================================
 CREATE TABLE Bookings (
     booking_id INT PRIMARY KEY,
     user_id INT,
@@ -193,10 +186,8 @@ WHERE total_cost > (
         SELECT AVG(total_cost)
         FROM Bookings
     );
--- =========================================================================
 -- QUERY 7
 -- Top 2 expensive matches excluding highest
--- =========================================================================
 SELECT match_id,
     fixture,
     base_ticket_price
